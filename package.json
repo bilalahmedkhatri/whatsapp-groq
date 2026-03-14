@@ -1,7 +1,13 @@
 {
-    "name": "whatsapp-cloud-run-groq",
-    "version": "1.1.0",
+    "name": "whatsapp-groq-bot",
+    "version": "1.1.1",
+    "description": "A robust WhatsApp bot with remote authentication via MongoDB and an Express API for messaging.",
     "main": "index.js",
+    "author": "Bilal Ahmed Khatri <bilalahmedkhatri@gmail.com> (https://github.com/bilalahmedkhatri)",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/bilalahmedkhatri/whatsapp-groq.git"
+    },
     "dependencies": {
         "dotenv": "^17.3.1",
         "express": "^4.18.2",
@@ -16,5 +22,6 @@
         "start": "node index.js",
         "test": "echo \"No unit tests yet - add Jest if needed\" && exit 0",
         "dev": "nodemon index.js"
-    }
+    },
+    "license": "MIT"
 }

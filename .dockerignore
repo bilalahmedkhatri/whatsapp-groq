@@ -7,3 +7,11 @@ npm-debug.log
 coverage
 .wwebjs_auth
 .wwebjs_cache
+.env.example
+.npmrc
+.editorconfig
+.gitignore
+LICENSE
+README.md
+docker-compose.yml
+Dockerfile

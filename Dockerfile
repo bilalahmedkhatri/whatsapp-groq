@@ -57,10 +57,17 @@ COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 # ========================
 
-COPY . .
+# Copy only the source files you actually need
+COPY index.js ./
+COPY db.js ./
+COPY test_url.js ./
+COPY .env ./
 
-RUN mkdir -p .wwebjs_auth /home/node/.cache \
-    && chown -R node:node /usr/src/app /home/node
+# Create session + cache directories (no chown needed)
+RUN mkdir -p /usr/src/app/.wwebjs_auth /home/node/.cache
+
+# RUN mkdir -p /usr/src/app/.wwebjs_auth /home/node/.cache \
+#     && chown -R node:node /usr/src/app /home/node
 
 USER node
 
