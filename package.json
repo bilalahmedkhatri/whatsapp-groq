@@ -1,0 +1,20 @@
+{
+    "name": "whatsapp-cloud-run-groq",
+    "version": "1.1.0",
+    "main": "index.js",
+    "dependencies": {
+        "dotenv": "^17.3.1",
+        "express": "^4.18.2",
+        "helmet": "^8.0.0",
+        "mongodb": "^7.1.0",
+        "mongoose": "^8.0.0",
+        "qrcode-terminal": "^0.12.0",
+        "whatsapp-web.js": "^1.26.0",
+        "wwebjs-mongo": "^1.1.0"
+    },
+    "scripts": {
+        "start": "node index.js",
+        "test": "echo \"No unit tests yet - add Jest if needed\" && exit 0",
+        "dev": "nodemon index.js"
+    }
+}

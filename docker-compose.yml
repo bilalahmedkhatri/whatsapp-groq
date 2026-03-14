@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  whatsapp-bot:
+    build: .
+    # comment for creating new image from whatsapp-bot:prod-1.1.0
+    # image: whatsapp-bot:prod-1.1.0
+    image: whatsapp-bot:prod-1.1.1
+    container_name: whatsapp-bot-api
+    ports:
+      - "8080:8080"
+    environment:
+      - MONGODB_URI=mongodb://bilalazeemlab_db_whatsapp-bot:ozpe2LK7KFsiQpPu@ac-oxpvdr4-shard-00-00.luh2atf.mongodb.net:27017,ac-oxpvdr4-shard-00-01.luh2atf.mongodb.net:27017,ac-oxpvdr4-shard-00-02.luh2atf.mongodb.net:27017/?ssl=true&replicaSet=atlas-m40a0f-shard-0&authSource=admin&appName=whatsapp-docker-GCP-cloud-run
+      - PORT=8080
+    volumes:
+      # 1. Mount only the source code files you edit
+      - ./index.js:/usr/src/app/index.js
+      - ./.env:/usr/src/app/.env
+      
+      # 2. Protect the container's internal node_modules 
+      # (This prevents your Windows node_modules from overwriting the Linux ones)
+      - /usr/src/app/node_modules
+
+      # 3. Persistent Session Storage
+      # This ensures that even if MongoDB sync takes a second, 
+      # the local files are there for an instant login.
+      - ./wwebjs_auth:/usr/src/app/.wwebjs_auth      
+    shm_size: '2gb'
+    restart: unless-stopped
