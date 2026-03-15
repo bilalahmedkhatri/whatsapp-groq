@@ -3,31 +3,34 @@ version: "3.8"
 services:
   whatsapp-bot:
     build: .
-    # comment for creating new image from whatsapp-bot:prod-1.1.0
-    # image: whatsapp-bot:prod-1.1.0
     image: whatsapp-bot:prod-1.1.1
     container_name: whatsapp-bot-api
     ports:
       - "8080:8080"
     environment:
-      - MONGODB_URI=mongodb://bilalazeemlab_db_whatsapp-bot:ozpe2LK7KFsiQpPu@ac-oxpvdr4-shard-00-00.luh2atf.mongodb.net:27017,ac-oxpvdr4-shard-00-01.luh2atf.mongodb.net:27017,ac-oxpvdr4-shard-00-02.luh2atf.mongodb.net:27017/?ssl=true&replicaSet=atlas-m40a0f-shard-0&authSource=admin&appName=whatsapp-docker-GCP-cloud-run
+      - MONGODB_URI=${MONGODB_URI}
       - PORT=8080
     volumes:
-      # 1. Mount only the source code files you edit
+      # 1. Mount only source code files you actively edit during development
       - ./index.js:/usr/src/app/index.js
-      - ./.env:/usr/src/app/.env
-      - ./test_url.js:/usr/src/app/test_url.js
-      - ./package.json:/usr/src/app/package.json
-      - ./package-lock.json:/usr/src/app/package-lock.json
       - ./db.js:/usr/src/app/db.js
-      
-      # 2. Protect the container's internal node_modules 
-      # (This prevents your Windows node_modules from overwriting the Linux ones)
+      - ./test_url.js:/usr/src/app/test_url.js
+      - ./.env:/usr/src/app/.env
+
+      # 2. Protect the container's Linux node_modules from Windows overwriting
       - /usr/src/app/node_modules
 
-      # 3. Persistent Session Storage
-      # This ensures that even if MongoDB sync takes a second, 
-      # the local files are there for an instant login.
-      - ./wwebjs_auth:/usr/src/app/.wwebjs_auth      
+      # 3. Named Docker volume for WhatsApp session data
+      #    KEY FIX: Using a named volume (not a local bind mount) ensures that
+      #    RemoteAuth can always write/read session data cleanly.
+      #    The session is persisted in MongoDB via RemoteAuth — this volume is
+      #    only used as a temporary working directory during the Puppeteer session.
+      - wwebjs_auth:/usr/src/app/.wwebjs_auth
+
     shm_size: '2gb'
     restart: unless-stopped
+
+volumes:
+  wwebjs_auth:
+    # Named volume managed by Docker — survives container restarts,
+    # but is reset on 'docker-compose down -v' (full clean reset)
